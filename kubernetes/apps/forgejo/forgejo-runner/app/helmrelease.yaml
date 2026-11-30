@@ -21,7 +21,7 @@ spec:
     namespace: flux-system
   values:
     forgejo:
-      url: http://forgejo-http.forgejo.svc.cluster.local:3000
+      url: https://git.${SECRET_DOMAIN}/
       existingSecret: forgejo-runner-secret
     image:
       repository: data.forgejo.org/forgejo/runner
