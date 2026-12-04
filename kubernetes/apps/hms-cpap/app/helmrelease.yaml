@@ -35,7 +35,7 @@ spec:
           app:
             image:
               repository: ghcr.io/hms-homelab/hms-cpap
-              tag: 7.3.2@sha256:65653967dcf51b083833952ed0cec2ea51360f89c8b2cb4e4021fc20a55fb342
+              tag: 7.8.0@sha256:9346305a5f00d6d938367ecd63e494f2d7c5ade59bd636fba22fc4e96cea805a
             env:
               TZ: ${TIMEZONE}
               CPAP_TEMP_DIR: /tmp/hms-cpap
