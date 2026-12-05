@@ -25,7 +25,7 @@ spec:
           app:
             image:
               repository: rhasspy/wyoming-piper
-              tag: 2.5.4@sha256:42d4e39253da4e493924148c908fcaf8ad75adf43c9342a396e2b92b7226d19c
+              tag: 2.5.5@sha256:b718e55fcec9b1e0754f1581a855a2ef6711b8c34b174942da469fc23ce498e1
             args:
               - --voice
               - pt_BR-faber-medium
