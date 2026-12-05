@@ -1,5 +1,5 @@
 ---
-enviroplus_repo: https://github.com/thiagoalmeidasa/enviroplus-mqtt.git
+enviroplus_repo: https://github.com/thiagoalmeidasa/enviroplus_mqtt.git
 enviroplus_ref: master
 enviroplus_mqtt_host: mqtt.lan
 enviroplus_mqtt_port: 1883
