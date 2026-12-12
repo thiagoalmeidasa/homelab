@@ -16,8 +16,10 @@
     'github>thiagoalmeidasa/homelab//.github/renovate/semanticCommits.json5',
     'helpers:pinGitHubActionDigests',
   ],
-  dependencyDashboard: true,
-  dependencyDashboardTitle: 'Renovate Dashboard 🤖',
+  dependencyDashboard: {
+    enabled: true,
+    title: 'Renovate Dashboard 🤖',
+  },
   suppressNotifications: [
     'prIgnoreNotification',
   ],
