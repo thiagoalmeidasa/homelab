@@ -5,16 +5,16 @@ Wants=network-online.target
 
 [Service]
 Type=simple
-User={{ enviroplus_service_user }}
+User={{ enviroplus_mqtt_service_user }}
 ExecStart=/root/.local/bin/enviroplus2mqtt \
   --host {{ enviroplus_mqtt_host }} \
   --port {{ enviroplus_mqtt_port }} \
   --username {{ mqtt_username }} \
   --password {{ mqtt_password }} \
   --prefix {{ enviroplus_mqtt_prefix }} \
-  --room {{ enviroplus_room }} \
-  --interval {{ enviroplus_interval }} \
-  --delay {{ enviroplus_warmup_delay }}{% if enviroplus_use_pms5003 | bool %} \
+  --room {{ enviroplus_mqtt_room }} \
+  --interval {{ enviroplus_mqtt_interval }} \
+  --delay {{ enviroplus_mqtt_warmup_delay }}{% if enviroplus_mqtt_use_pms5003 | bool %} \
   --use-pms5003{% endif %}
 
 Restart=on-failure
