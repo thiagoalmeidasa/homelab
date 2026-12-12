@@ -2,7 +2,7 @@
 - name: Pipx | Install enviroplus_mqtt with device extras
   community.general.pipx:
     name: enviroplus_mqtt
-    source: "git+{{ enviroplus_repo }}@{{ enviroplus_ref }}"
+    source: "git+{{ enviroplus_mqtt_repo }}@{{ enviroplus_mqtt_ref }}"
     install_apps: true
     extras:
       - device
