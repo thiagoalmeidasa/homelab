@@ -5,7 +5,7 @@
 - name: Packages | Install pipx and system build dependencies
   ansible.builtin.import_tasks: apt.yml
 
-- name: Pipx | Install enviroplus-mqtt from git
+- name: Pipx | Install enviroplus_mqtt from git
   ansible.builtin.import_tasks: pipx.yml
 
 - name: Service | Render and enable envlogger.service
