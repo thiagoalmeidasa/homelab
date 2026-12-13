@@ -12,4 +12,5 @@ resources:
   - ./node-feature-discovery/ks.yaml
   - ./metrics-server/ks.yaml
   - ./nfs-subdir-external-provisioner/ks.yaml
+  - ./priority-classes/ks.yaml
   - ./reloader/ks.yaml
