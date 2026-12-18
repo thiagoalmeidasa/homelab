@@ -5,6 +5,7 @@ metadata:
   name: cluster-settings
   namespace: flux-system
 data:
+  CASA_DE_FARINHA_DOMAIN: "casadefarinha.tec.br"
   TIMEZONE: "Europe/Stockholm"
   KUBE_VIP_ADDR: "192.168.100.100"
   METALLB_LB_RANGE: "192.168.100.220-192.168.100.230"

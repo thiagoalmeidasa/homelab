@@ -49,7 +49,7 @@ spec:
     sources: ["crd", "gateway-httproute"]
     txtPrefix: k8s.
     txtOwnerId: default
-    domainFilters: ["${PUBLIC_DOMAIN}"]
+    domainFilters: ["${PUBLIC_DOMAIN}", "${CASA_DE_FARINHA_DOMAIN}"]
     serviceMonitor:
       enabled: true
     resources:
