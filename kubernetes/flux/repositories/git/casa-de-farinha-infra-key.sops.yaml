@@ -1,0 +1,24 @@
+apiVersion: v1
+kind: Secret
+metadata:
+    name: casa-de-farinha-infra-key
+    namespace: flux-system
+type: Opaque
+stringData:
+    identity: ENC[AES256_GCM,data:V/Okn2ya1khXJW3H9rB//LrpxEyTdeduuaQuzDnyudxydYH8vZ6/mKYziv6d4xC6KjU4rxf2FYwKdT8tgwtVRZ99r/cLVR5mWS3j8FFen1aSa1cnDWoiwVfTQOPwZdWC4NGqT0PAHuGN4cOOgjAEo6BU2K3bqlmpYJiv2MRBUTcuVpzYD4o8Qeobswhg25oENFFwCnVxrLLp53nA1ctW4dqTP9g7YJaXMHDP33tuyqgll2Yi8yiIjpZPW2M6sZkEZ1uHGg/Wjrakr7hhIxqtIGKJWxFp1/Z2IQJXcJNsSuAd+bx9ijj4MVfoNl/JK4vKgTPW4cqih5p90Has/U1/tuueXiiTrn6YIz9wwH3bVo4laYb70ka3gxBe/EWFHpRCplLAJxrYD0tYUVfKtPeULTtx8K9I3nQxhTfLZrb9tVWF1FQR6enHY6oRVsr7BX0r3IUciTpq3AU/ElKbFSOZ93pALAewZ3+N4ZuP/COdTgpslP5AiLMIaQ7Sr1puhdumvqbiLr0TCnthkqvBJ2XzJwqH6M8zw0ospizgRUkhYggsD/Y=,iv:/2cPfMixX+bHK46S2n+hDVatNWqxooAXXT8utQIMqM8=,tag:+SHs4XbLJFW2VSaRzi7mdg==,type:str]
+    known_hosts: ENC[AES256_GCM,data:djNek9IADgmWjAXB9na9M8Uni2+tQc9DlsOOkUL7FAtAxhOFRSSsLpy+dcJwzQfCZBGy/Wnjp4ic1xqcGlVQDabMLLJYVOoq2DgDFpkCZPVPlzCPTDKOQt/med0P/OQYrO1QKaxeCuSqNyrpznFQFQ0jcY5VqDi5pJHsaZmaTUhshKTTnto3IrSUHxbJuXqw7PlTEcMK+jXWxw2D42PUocjj6tVogdAZv5xzxAXETwGO1XYVPDfPQNzTeMYSRmSlnL6wJf3nw2qNyrNTugZXIsE6UHbolA0ZlxUNGr/C4oe4yT/2Lye9B6pHLYAT3/aeQ/Bt/AZGiHi/dU2XEPhsXizvNtQdW4dIoSr9SkjDzzfJTlgud+u3JAnx7KTDxx2u5iTGf5lc6MLRbFr+jXtMoszmCcNl0DVtGKmQ6FtnR+OR0sXTaBOxeZ6iv7UshOk/ZcXVeK5bMXMuSJFN+RpibGfDVqx4n22EMtNFljLAkHb11LoMlXUCM9yOzh6h/N2hd1hKCc/IOvwAvQUV44Nms+pcALah4kuxdwwJ/qglDzkfNKTf1g0q6XaGRDuzQHCyw4DUKQPBq84KSAuH5MJdQHawBAkhKQm2onrRmn5T8BNcae/nslApv9uAye2bM/u8iPgdBOuttDOJdkQhLmvjwWVlHazpEETMZaEIgfmszAULgh80QVaiRa8Zx9Wj11bPLngZUVGXapgwE0MoNMabpVGwvafz6ymvcKAomwXLBVmiaWDnZRFx108BliUdqF7lY7XrQeDZUI5ZN1l1HAgd+dpuvVb7QG53Mv5hWX9m4H2u+1zYw+5fEQCBJEM2bPvhpuEqgflAkk4Wzxs+jmR9Kcs2G+fo8oS/R+Y47QhpFegLcPlKWwuS0b5T0pPC2KDtWBLHiRbPTYgDIBvnxZnPLzfnWwZ30YOTHMbwS6BeiRnBbyBpV+Ry3fHZCDCMkAA+DW15jYV4ozdTt8PHSfUNYpeTaJhQm9FmOL8uSemmU2TDjwXNug8gi+dt,iv:aN0pq3NLNJZdgP/BnaZA4KQWCcBX5hnlPbOTAnUdngo=,tag:xDWlKngGqsATkneTmwSHZQ==,type:str]
+sops:
+    age:
+        - recipient: age1w02zzfg0y4ast9mgnd9w0yuym0wqx6q967kmrmq355w4cnw0xytq2x369r
+          enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSA0Q25zTHVncnlVb3Q5T0ZK
+            ODA1RWVGdUtaZnpLWkh6Q1B4V0NvcWtxMmtvCjNFcDVlM0ZoVnZ3SzVoenFGd1NY
+            RUtPRTJJamt6Z3JTRFZHbjVmeURESjgKLS0tIDlZNmdURFFtUnRiODFXbDZ0NDRL
+            VllLM2RSdldKek9qNVJoU2lVcVRQSmsKVv15EXMsu0m8VgmXPEt+1jzQHOof+0tY
+            +VUzj1gg0NzdFja788XCQq3VR/38ljbefoj4ZOhstZCBW1gYTFgTNg==
+            -----END AGE ENCRYPTED FILE-----
+    lastmodified: "2026-12-17T21:28:50Z"
+    mac: ENC[AES256_GCM,data:HVUI8xhYs1Jm7DRne64z5o6WbEkyLqSBcm1Q8es6hn5KBDGhBnAb4tIflUsUQNUKQFEf4EESBhxnhVXtBCrx/tmbnsszG9t4iaAUS1TucgvhxGU7dOAaljIMXy/d7aFnvFcaOD4WXyYUvUVnnIH6HbwFsr+TboktN8NdDmVAv2k=,iv:do/cD80DZq/Lg9twT/g6Bg1cjprcQQfeAmZMKPUThdQ=,tag:dzo017L5NgknlP7duDAdLQ==,type:str]
+    encrypted_regex: ^(data|stringData)$
+    version: 3.10.2
