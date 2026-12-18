@@ -118,13 +118,18 @@ normally and use Cloudflare even when requested from the LAN.
 ### Public DNS
 
 ExternalDNS watches `HTTPRoute` objects attached to the `external` Gateway and
-the `DNSEndpoint` CRD. It is restricted to `thiagoalmeida.xyz`, uses a `sync`
-policy, and creates proxied Cloudflare records.
+the `DNSEndpoint` CRD. It is restricted to `thiagoalmeida.xyz` and
+`casadefarinha.tec.br`, uses a `sync` policy, and creates proxied Cloudflare
+records. Both Cloudflare zones use the existing ingress target and tunnel.
 
 The public chain is logically:
 
 ```text
 application.thiagoalmeida.xyz
+  -> ingress.thiagoalmeida.xyz
+  -> <tunnel-id>.cfargotunnel.com
+
+links.casadefarinha.tec.br
   -> ingress.thiagoalmeida.xyz
   -> <tunnel-id>.cfargotunnel.com
 ```
@@ -153,6 +158,17 @@ under `*.thiagoalmeida.xyz`. Versity websites use exact first-level public
 hostnames on this listener and rewrite the upstream hostname to Versity's
 native `bucket.sites.thiagoalmeida.xyz` mapping.
 
+Both gateways also have `http-casa-de-farinha` and `https-casa-de-farinha`
+listeners for `*.casadefarinha.tec.br`. These listeners accept routes only from
+the `casa-de-farinha` namespace. Their HTTPS listener uses the separate
+`casa-de-farinha-production-tls` Secret.
+
+Homelab owns these listeners and their certificates. The Casa de Farinha
+infrastructure repository owns Podinfo and its public, internal, and HTTPS
+redirect HTTPRoutes. It serves `links.casadefarinha.tec.br` through the new
+listeners and `links.home399.thiagoalmeida.xyz` through the existing internal
+HTTPS listener. The existing internal DNS wildcard covers the latter address.
+
 An HTTPRoute is public only when it references the `external` Gateway. Merely
 creating a Service, using a public-looking hostname, or attaching to the
 `internal` Gateway does not expose an application through the tunnel.
@@ -167,7 +183,10 @@ hostnames. Exact HTTPRoute hostnames are more specific and take precedence.
 3. Cloudflare forwards the request over the named Tunnel to one of two
    `cloudflared` replicas in the cluster.
 4. The tunnel ingress wildcard sends the request to the external Cilium Gateway
-   over HTTPS. Its `originServerName` is `ingress.thiagoalmeida.xyz`.
+   over HTTPS. Its `originServerName` is `ingress.thiagoalmeida.xyz` for the
+   original public domain and `ingress.casadefarinha.tec.br` for Casa de Farinha.
+   These names select and verify the corresponding origin certificate; the
+   shared DNS target remains `ingress.thiagoalmeida.xyz`.
 5. Cilium Envoy terminates origin TLS, selects the HTTPRoute from the original
    request hostname, and forwards the request to its Kubernetes Service.
 6. The Service selects the application pod.
@@ -189,10 +208,42 @@ The cert-manager Certificate covers `thiagoalmeida.xyz`,
 `*.thiagoalmeida.xyz`, and `*.${SECRET_DOMAIN}`. It uses DNS-01 validation
 through Cloudflare, so issuance does not require an inbound LAN connection.
 
+Separate staging and production Certificates cover `casadefarinha.tec.br` and
+`*.casadefarinha.tec.br`. They use the existing ACME ClusterIssuers and Cloudflare
+credentials. The `CASA_DE_FARINHA_DOMAIN` setting supplies the public domain;
+`${SECRET_DOMAIN}` remains the shared internal domain. The tunnel keeps origin
+certificate verification enabled.
+
 Cloudflare Universal SSL on a full zone covers the apex and one subdomain
 level, but not names such as `bucket.sites.thiagoalmeida.xyz`. See
 [Website hosting](./WEBSITE_HOSTING.md) for the first-level public hostname
 design used to avoid that limitation.
+
+### Casa de Farinha rollout
+
+1. Wait until Cloudflare marks `casadefarinha.tec.br` active. Confirm that its
+   edge certificate covers `links.casadefarinha.tec.br` and that the existing
+   cluster credentials can update this zone.
+2. Before enabling the new ExternalDNS domain filter, hand over the imported
+   `links` CNAME. Preserve its `ingress.thiagoalmeida.xyz` target and proxied
+   status. Add only its matching ExternalDNS TXT ownership metadata at
+   `k8s.links.casadefarinha.tec.br`, with owner `default` and resource
+   `httproute/casa-de-farinha/podinfo-public`. Compare the metadata with the
+   controller's desired output before applying it. This is a one-time migration;
+   later record changes belong to ExternalDNS.
+3. Reconcile homelab first. Confirm the new Certificates are ready and both
+   gateways have accepted the new listeners. The existing gateway Flux
+   Kustomization already depends on the certificate Kustomization.
+4. Reconcile the Casa de Farinha app. Check the `podinfo` HelmRelease and pod,
+   Service endpoints, and each HTTPRoute parent. Routes must report
+   `Accepted=True` and `ResolvedRefs=True`.
+5. Check the public HTTPS response and HTTP redirect. Check
+   `links.home399.thiagoalmeida.xyz` from the LAN and check one existing homelab
+   application. Public access from the LAN still uses Cloudflare unless a
+   separate split-DNS entry is added for the new public domain.
+
+The legacy deSEC OpenTofu environments do not control the Cloudflare zone.
+No Cloudflare for SaaS resources or certificate challenge delegation is needed.
 
 ## Configuration sources
 

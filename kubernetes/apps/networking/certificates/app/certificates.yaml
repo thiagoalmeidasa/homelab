@@ -18,6 +18,36 @@ spec:
 apiVersion: cert-manager.io/v1
 kind: Certificate
 metadata:
+  name: casa-de-farinha-production
+  namespace: networking
+spec:
+  secretName: casa-de-farinha-production-tls
+  issuerRef:
+    name: letsencrypt-production
+    kind: ClusterIssuer
+  commonName: "${CASA_DE_FARINHA_DOMAIN}"
+  dnsNames:
+    - "${CASA_DE_FARINHA_DOMAIN}"
+    - "*.${CASA_DE_FARINHA_DOMAIN}"
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: casa-de-farinha-staging
+  namespace: networking
+spec:
+  secretName: casa-de-farinha-staging-tls
+  issuerRef:
+    name: letsencrypt-staging
+    kind: ClusterIssuer
+  commonName: "${CASA_DE_FARINHA_DOMAIN}"
+  dnsNames:
+    - "${CASA_DE_FARINHA_DOMAIN}"
+    - "*.${CASA_DE_FARINHA_DOMAIN}"
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
   name: "${SECRET_DOMAIN/./-}-staging"
   namespace: networking
 spec:

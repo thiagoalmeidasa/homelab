@@ -19,6 +19,7 @@ spec:
           dnsZones:
             - "${SECRET_DOMAIN}"
             - "${PUBLIC_DOMAIN}"
+            - "${CASA_DE_FARINHA_DOMAIN}"
 ---
 apiVersion: cert-manager.io/v1
 kind: ClusterIssuer
@@ -41,3 +42,4 @@ spec:
           dnsZones:
             - "${SECRET_DOMAIN}"
             - "${PUBLIC_DOMAIN}"
+            - "${CASA_DE_FARINHA_DOMAIN}"
