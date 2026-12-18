@@ -12,11 +12,8 @@ images:
 patches:
   - patch: |-
       - op: add
-        path: "/spec/template/spec/containers/0/args"
-        value:
-          - "-enable-monitoring"
-          - "-v=2"
-          - "-shared-dev-num=2"
+        path: "/spec/template/spec/containers/0/args/-"
+        value: "-shared-dev-num=2"
     target:
       kind: DaemonSet
       name: intel-gpu-plugin
