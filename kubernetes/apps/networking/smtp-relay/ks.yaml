@@ -5,6 +5,8 @@ metadata:
   name: smtp-relay
   namespace: flux-system
 spec:
+  dependsOn:
+    - name: cluster-apps-cert-manager-issuers
   path: ./kubernetes/apps/networking/smtp-relay/app
   prune: true
   sourceRef:

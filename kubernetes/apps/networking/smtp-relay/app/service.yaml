@@ -11,3 +11,9 @@ spec:
     - name: smtp
       port: 25
       targetPort: smtp
+    - name: submission
+      port: 587
+      targetPort: submission
+    - name: submissions
+      port: 465
+      targetPort: submissions
