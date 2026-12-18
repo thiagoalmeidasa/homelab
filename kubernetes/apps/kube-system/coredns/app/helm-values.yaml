@@ -23,6 +23,9 @@ servers:
           class error
       - name: prometheus
         parameters: 0.0.0.0:9153
+      # Resolve the certificate name to the private SMTP relay Service.
+      - name: rewrite
+        parameters: stop name exact smtp.${PUBLIC_DOMAIN} smtp-relay.networking.svc.cluster.local
       - name: kubernetes
         parameters: cluster.local in-addr.arpa ip6.arpa
         configBlock: |-

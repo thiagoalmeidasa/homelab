@@ -9,11 +9,12 @@ The ClusterIP Service accepts mail from cluster clients on three ports:
 | 465 | TLS from the start of the connection | Enable implicit TLS and verify the server certificate |
 
 The certificate covers `smtp.${PUBLIC_DOMAIN}`. Replace `${PUBLIC_DOMAIN}` with
-the value configured for the cluster. This configuration does not add a DNS
-record or change CoreDNS. The relay remains private.
+the value configured for the cluster. CoreDNS rewrites this name to
+`smtp-relay.networking.svc.cluster.local` for clients that use cluster DNS.
+The relay remains private. No public DNS record is added.
 
-For ports 587 and 465, configure a DNS name that matches the certificate and
-resolves to the relay, or connect to `smtp-relay.networking.svc.cluster.local`
+For ports 587 and 465, use `smtp.${PUBLIC_DOMAIN}` as the SMTP host with
+cluster DNS, or connect to `smtp-relay.networking.svc.cluster.local`
 and configure the TLS server name separately as `smtp.${PUBLIC_DOMAIN}`. The
 second option requires client support for a separate TLS server name. The
 certificate does not cover the `.svc.cluster.local` name. Keep certificate
@@ -46,3 +47,20 @@ openssl s_client -connect smtp-relay.networking.svc.cluster.local:465 \
 Both connections must pass certificate verification. Check that port 587 rejects
 mail before STARTTLS, that existing clients can still send on port 25, and that
 the served certificate changes after a certificate renewal and relay restart.
+
+After CoreDNS has applied the rewrite, check the client DNS path from a cluster
+client. Replace the example name with the actual certificate name:
+
+```sh
+SMTP_TLS_NAME=smtp.example.com
+nslookup "${SMTP_TLS_NAME}"
+nslookup smtp-relay.networking.svc.cluster.local
+openssl s_client -starttls smtp -connect "${SMTP_TLS_NAME}:587" \
+  -servername "${SMTP_TLS_NAME}" -verify_hostname "${SMTP_TLS_NAME}" -verify_return_error
+openssl s_client -connect "${SMTP_TLS_NAME}:465" \
+  -servername "${SMTP_TLS_NAME}" -verify_hostname "${SMTP_TLS_NAME}" -verify_return_error
+```
+
+Both DNS lookups must return the relay Service IP. Both TLS connections must
+pass certificate verification. Clients that use another DNS resolver need a
+separate DNS configuration to reach this private Service.
