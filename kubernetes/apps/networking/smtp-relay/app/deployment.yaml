@@ -3,6 +3,8 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: smtp-relay
+  annotations:
+    secret.reloader.stakater.com/reload: smtp-relay-tls
 spec:
   replicas: 1
   selector:
@@ -35,6 +37,18 @@ spec:
           ports:
             - containerPort: 25
               name: smtp
+            - containerPort: 587
+              name: submission
+            - containerPort: 465
+              name: submissions
+          volumeMounts:
+            - name: tls
+              mountPath: /etc/postfix/tls
+              readOnly: true
+            - name: init
+              mountPath: /docker-init.d/90-tls-listeners.sh
+              subPath: tls-listeners.sh
+              readOnly: true
           resources:
             requests:
               cpu: 10m
@@ -44,5 +58,13 @@ spec:
           securityContext:
             allowPrivilegeEscalation: false
             readOnlyRootFilesystem: false
+      volumes:
+        - name: tls
+          secret:
+            secretName: smtp-relay-tls
+        - name: init
+          configMap:
+            name: smtp-relay-init
+            defaultMode: 365 # 0555
       securityContext:
         runAsNonRoot: false
