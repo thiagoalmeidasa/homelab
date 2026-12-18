@@ -1,4 +1,6 @@
 ---
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
-resources: []
+resources:
+  - ./casa-de-farinha-infraestrutura.yaml
+  - ./casa-de-farinha-infra-key.sops.yaml
