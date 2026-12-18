@@ -1,4 +1,6 @@
 #!/bin/sh
+# The image sources this hook. Keep shell options and variables in a subshell.
+(
 set -eu
 
 # Replace submission listeners supplied by the image, including their aliases.
@@ -23,3 +25,4 @@ postconf -P '465/inet/smtpd_tls_security_level=encrypt'
 postconf -P '465/inet/smtpd_tls_wrappermode=yes'
 postconf -P '465/inet/smtpd_tls_cert_file=/etc/postfix/tls/tls.crt'
 postconf -P '465/inet/smtpd_tls_key_file=/etc/postfix/tls/tls.key'
+)
