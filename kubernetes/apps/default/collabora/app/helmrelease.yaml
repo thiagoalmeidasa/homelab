@@ -28,7 +28,7 @@ spec:
           app:
             image:
               repository: docker.io/collabora/code
-              tag: latest@sha256:c9ef38c5661befded0433bfecb60adc6fb727ebc3a6922e386d1402edc9c6b93
+              tag: latest@sha256:12474fd9245fd163356bc526229585ceccb095db17539690ab8a8aef23788344
             env:
               TZ: ${TIMEZONE}
               aliasgroup1: "https://arai\\.${PUBLIC_DOMAIN}:443"
