@@ -132,7 +132,7 @@ spec:
           kubernetes.io/arch: amd64
         initContainers:
           - name: dind
-            image: docker:29-dind@sha256:4dda1d83098d4c558ba4699e172b396c85b8c1f93e2f7bd8ad58ab266d902b34
+            image: docker:29-dind@sha256:2e5afaf0dca61bfd7da2939d4d446772b9fdcd2f9da0d18a4613d4a454dfb30c
             securityContext:
               privileged: true
             restartPolicy: Always
@@ -193,7 +193,7 @@ spec:
           kubernetes.io/arch: arm64
         initContainers:
           - name: dind
-            image: docker:29-dind@sha256:4dda1d83098d4c558ba4699e172b396c85b8c1f93e2f7bd8ad58ab266d902b34
+            image: docker:29-dind@sha256:2e5afaf0dca61bfd7da2939d4d446772b9fdcd2f9da0d18a4613d4a454dfb30c
             securityContext:
               privileged: true
             restartPolicy: Always
