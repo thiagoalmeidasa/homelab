@@ -34,7 +34,7 @@ spec:
           app:
             image:
               repository: docker.io/library/ghost
-              tag: 6.84.1@sha256:ac99211418033020109dc71899c52147ff530e802ccdf9a6a5590b827cde797c
+              tag: 6.85.0@sha256:dcde808eec117c9780bd6eb50152016088e78d02e113fbf5d5b75075b76e2555
             env:
               NODE_ENV: production
               TZ: ${TIMEZONE}
