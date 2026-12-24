@@ -38,7 +38,7 @@ spec:
           app:
             image:
               repository: git.home399.thiagoalmeida.xyz/casa-de-farinha/forno-wpp
-              tag: 0.2.2@sha256:ef743c897232d14f0cfb4405fbf8f4c6248011b909a985bc799cedd90a362b4a
+              tag: sha-eebb36cdd644aadee40fd1b2fea0694dc5a3316c
             env:
               HTTP_ADDR: ":8080"
               AUDIO_DIR: /app/audio
