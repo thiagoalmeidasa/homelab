@@ -13,7 +13,8 @@ cp -R "$repo_root/kubernetes" "$render_root/kubernetes"
 printf '%s\n' 'apiVersion: v1' 'kind: List' 'items: []' \
   > "$render_root/kubernetes/flux/repositories/git/casa-de-farinha-infraestrutura.yaml"
 
-flate build ks --path "$render_root/kubernetes" --no-progress \
+# Keep the source root inside the scanned input directory.
+flate build ks --path "$render_root" --no-progress \
   --source-root "flux-system/home-kubernetes=$render_root" \
   --supply "$repo_root/hacks/flate-dummy-secrets.yaml" \
   "$@"
