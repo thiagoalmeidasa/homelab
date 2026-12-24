@@ -10,6 +10,8 @@ on:
       - ".github/workflows/flux-validate.yaml"
       - ".fluxschema.yml"
       - ".schemas/**"
+      - "hacks/flate-build-local.sh"
+      - "hacks/flate-dummy-secrets.yaml"
 
 jobs:
   flux-validate:
@@ -39,7 +41,5 @@ jobs:
 
       - name: Validate rendered manifests
         run: |
-          flate build ks --path ./kubernetes --no-progress \
-            --supply hacks/flate-dummy-secrets.yaml \
-            > "$RUNNER_TEMP/rendered.yaml"
+          bash hacks/flate-build-local.sh > "$RUNNER_TEMP/rendered.yaml"
           flux-schema validate - --config .fluxschema.yml < "$RUNNER_TEMP/rendered.yaml"
