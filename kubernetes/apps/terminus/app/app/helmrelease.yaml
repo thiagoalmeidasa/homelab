@@ -35,7 +35,7 @@ spec:
           web:
             image:
               repository: ghcr.io/usetrmnl/terminus
-              tag: 0.87.0@sha256:bbfbadc174cf9009828e6b5d6938b29fab074402779b74a7b1099eccea79f718
+              tag: 0.90.0@sha256:fe3de5ffc09332cb30936aedf931e35effd76ee2a9fd46211313d92155b01223
             env: &env
               HANAMI_PORT: "2345"
               API_URI: https://terminus.${SECRET_DOMAIN}
@@ -82,7 +82,7 @@ spec:
           worker:
             image:
               repository: ghcr.io/usetrmnl/terminus
-              tag: 0.87.0@sha256:bbfbadc174cf9009828e6b5d6938b29fab074402779b74a7b1099eccea79f718
+              tag: 0.90.0@sha256:fe3de5ffc09332cb30936aedf931e35effd76ee2a9fd46211313d92155b01223
             args: ["bundle", "exec", "sidekiq", "-r", "./config/sidekiq.rb"]
             env:
               <<: *env
