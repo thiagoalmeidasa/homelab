@@ -21,7 +21,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: migrate
-          image: git.home399.thiagoalmeida.xyz/casa-de-farinha/forno-wpp-migrate:0.2.2@sha256:6208e5fa33dfd2d2d867e04da176cb9e9460514d7b8ec4dc67c860825be125d8
+          image: git.home399.thiagoalmeida.xyz/casa-de-farinha/forno-wpp-migrate:sha-eebb36cdd644aadee40fd1b2fea0694dc5a3316c
           args: ["up"]
           env:
             - name: DATABASE_URL
