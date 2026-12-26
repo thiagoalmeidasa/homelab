@@ -117,7 +117,7 @@ spec:
           main:
             image:
               repository: ghcr.io/angelnu/gateway-admision-controller
-              tag: dev@sha256:bbdcc272ee8f6408c3cfa25b436ac0df40585bb24d865078aa6010ccc0cc10fe
+              tag: dev@sha256:68a6131a03ccc2c4bd8e017f77a80bb031824d38d4b4a16c9e79b2d93b021e57
     networkpolicies:
       main:
         enabled: false
