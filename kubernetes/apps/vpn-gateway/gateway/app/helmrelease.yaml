@@ -29,7 +29,7 @@ spec:
           update-servers:
             image:
               repository: docker.io/qmcgaw/gluetun
-              tag: latest@sha256:31f4c646cc951549cb4ec7cdf30fbf4089587b580634f623f34fe5233a9645a3
+              tag: latest@sha256:b043245a3e2d7b343db5f8fb217637d4679ad5f25df3902acd43bd2a3d310db5
             command:
               - /gluetun-entrypoint
               - update
@@ -50,7 +50,7 @@ spec:
             dependsOn: main
             image:
               repository: docker.io/qmcgaw/gluetun
-              tag: latest@sha256:31f4c646cc951549cb4ec7cdf30fbf4089587b580634f623f34fe5233a9645a3
+              tag: latest@sha256:b043245a3e2d7b343db5f8fb217637d4679ad5f25df3902acd43bd2a3d310db5
             env:
               - name: VPN_SERVICE_PROVIDER
                 value: "private internet access"
