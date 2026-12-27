@@ -47,10 +47,10 @@ spec:
               PORT: &port 1411
               TZ: ${TIMEZONE}
               UI_CONFIG_DISABLED: "true"
-              SMTP_HOST: smtp-relay.networking.svc.cluster.local
-              SMTP_PORT: "25"
+              SMTP_HOST: smtp.${PUBLIC_DOMAIN}
+              SMTP_PORT: "465"
               SMTP_FROM: noreply@mail.thiagoalmeida.xyz
-              SMTP_TLS: none
+              SMTP_TLS: tls
               EMAIL_LOGIN_NOTIFICATION_ENABLED: "true"
               EMAIL_VERIFICATION_ENABLED: "true"
               EMAIL_ONE_TIME_ACCESS_AS_ADMIN_ENABLED: "true"
