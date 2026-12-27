@@ -47,9 +47,9 @@ spec:
               database__connection__filename: /var/lib/ghost/content/data/ghost.db
               # SMTP via the cluster relay (sends as mail.thiagoalmeida.xyz)
               mail__transport: SMTP
-              mail__options__host: smtp-relay.networking.svc.cluster.local
-              mail__options__port: "25"
-              mail__options__secure: "false"
+              mail__options__host: smtp.${PUBLIC_DOMAIN}
+              mail__options__port: "465"
+              mail__options__secure: "true"
               mail__from: casa-de-farinha@mail.thiagoalmeida.xyz
               # S3 (VersityGW) for media and files only; images stay on the
               # PVC so responsive image sizes keep working. No storage.active:
