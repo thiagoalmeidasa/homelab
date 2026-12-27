@@ -34,7 +34,7 @@ spec:
           fix-run-permissions:
             image:
               repository: ghcr.io/rmitchellscott/stationmaster
-              tag: v0.0.7@sha256:fcbc478048e9a5c36d327de86463d2f7bd967d4399cb06a332c999af30885f1c
+              tag: v0.0.9@sha256:f15aed496d20f96b272e1e9c83ebd0bf14b5685f9567001eceda2ed8aa6f5cf2
             command: ["/bin/chown", "1000:1000", "/run"]
             securityContext:
               runAsUser: 0
@@ -48,7 +48,7 @@ spec:
           app:
             image:
               repository: ghcr.io/rmitchellscott/stationmaster
-              tag: v0.0.7@sha256:fcbc478048e9a5c36d327de86463d2f7bd967d4399cb06a332c999af30885f1c
+              tag: v0.0.9@sha256:f15aed496d20f96b272e1e9c83ebd0bf14b5685f9567001eceda2ed8aa6f5cf2
             env:
               # Core
               PORT: &port 8000
