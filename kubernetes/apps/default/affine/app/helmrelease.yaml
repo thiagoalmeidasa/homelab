@@ -51,8 +51,9 @@ spec:
               # Authentication
               OAUTH_EMAIL_LOGIN: "false"
               # SMTP
-              MAILER_HOST: smtp-relay.networking.svc.cluster.local
-              MAILER_PORT: "25"
+              MAILER_HOST: smtp.${PUBLIC_DOMAIN}
+              MAILER_PORT: "465"
+              MAILER_IGNORE_TLS: "false"
               MAILER_SENDER: Affine <no-reply@thiagoalmeida.xyz>
               # Storage
               DB_DATA_LOCATION: /data/database
