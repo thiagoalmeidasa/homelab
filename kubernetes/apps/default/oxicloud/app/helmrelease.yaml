@@ -60,10 +60,10 @@ spec:
               OXICLOUD_NEXTCLOUD_ENABLED: "true"
               OXICLOUD_OIDC_PROVIDER_NAME: Pocket ID
               OXICLOUD_OIDC_ADMIN_GROUPS: oxicloud-admins
-              OXICLOUD_SMTP_HOST: smtp-relay.networking.svc.cluster.local
-              OXICLOUD_SMTP_PORT: "25"
+              OXICLOUD_SMTP_HOST: smtp.${PUBLIC_DOMAIN}
+              OXICLOUD_SMTP_PORT: "465"
               OXICLOUD_SMTP_FROM: noreply@mail.thiagoalmeida.xyz
-              OXICLOUD_SMTP_TLS: none
+              OXICLOUD_SMTP_TLS: tls
             envFrom:
               - secretRef:
                   name: oxicloud-secret
