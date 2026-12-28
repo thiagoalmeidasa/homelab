@@ -1,11 +1,12 @@
 # Immich v4 migration
 
-Use three PRs in this order. Do not merge the combined working-tree diff as one
-release. Review and approve commit messages and PR text before posting them.
+Use two migration PRs in this order. Keep the renderer path fix in a separate
+third PR. Review and approve commit messages and PR text before posting them.
 
-1. Add the PV protection script, its tests, and this runbook. Run the pre-step.
-2. Upgrade only app-template to OCI 5.5.2. Keep both Immich images on v3.4.3.
-3. Upgrade both Immich images to v4.0.1 and add the server cache.
+1. Add the PV protection script, its tests, and this runbook together with the
+   app-template OCI 5.5.2 upgrade. Run the PV pre-step before merging this PR.
+   Keep both Immich images on v3.4.3.
+2. Upgrade both Immich images to v4.0.1 and add the server cache.
 
 Stop on any error or departure from these steps. Record what changed, the exact
 error, and what remains. Request guidance before another attempt. Do not delete
@@ -59,7 +60,8 @@ The default mode checks both PVC-to-PV bindings, submits server-side dry-run
 patches, and confirms that live policies and bindings did not change. Check the
 printed names and UIDs against the baseline. If a target differs, stop.
 
-After the pre-step PR is approved, run:
+After the PV protection changes are reviewed, and before the combined chart PR
+is merged, run:
 
 ```bash
 bash hacks/immich-retain-pvs.sh \
@@ -209,7 +211,7 @@ before reopening access or starting the next PR.
 
 ## 5. Immich v4 preparation and rollout
 
-Prepare this PR only after the chart stage passes:
+Merge this PR only after the chart stage passes:
 
 - Pin server v4.0.1 to
   `sha256:f77527b0defb6cb2a031913d654664096258383d80888cae77c15661b9593907`.
