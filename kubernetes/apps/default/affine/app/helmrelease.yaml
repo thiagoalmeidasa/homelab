@@ -19,6 +19,13 @@ spec:
         annotations:
           reloader.stakater.com/auto: "true"
         initContainers:
+          # Seed a writable config.json; secret volumes are read-only and a
+          # subPath file mount breaks the upgrader's atomic rename (EBUSY).
+          affine-config:
+            image:
+              repository: ghcr.io/toeverything/affine
+              tag: 0.27.5@sha256:972600b96043648d6ddc5587298d18ad020507c969c779475877157567d0c687
+            command: ['sh', '-c', 'mkdir -p /root/.affine/config && cp /config-src/config.json /root/.affine/config/config.json']
           affine-migration:
             image:
               repository: ghcr.io/toeverything/affine
@@ -133,12 +140,21 @@ spec:
         storageClass: longhorn
         globalMounts:
           - path: /data
-      config:
+      # Re-seeded from the secret on every start; AFFiNE rewrites this file.
+      affine-config:
+        type: emptyDir
+        advancedMounts:
+          affine:
+            affine-config:
+              - path: /root/.affine/config
+            affine-migration:
+              - path: /root/.affine/config
+            app:
+              - path: /root/.affine/config
+      config-source:
         type: secret
         name: affine-secret
         advancedMounts:
           affine:
-            app:
-              - path: /root/.affine/config/config.json
-                subPath: config.json
-                readOnly: true
+            affine-config:
+              - path: /config-src
