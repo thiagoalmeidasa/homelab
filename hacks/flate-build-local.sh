@@ -3,6 +3,7 @@ set -euo pipefail
 
 repo_root="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
 render_root="$(mktemp -d)"
+render_root="$(cd -- "$render_root" && pwd -P)"
 trap 'rm -rf -- "$render_root"' EXIT
 
 cp -R "$repo_root/kubernetes" "$render_root/kubernetes"
