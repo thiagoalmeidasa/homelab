@@ -1,8 +1,6 @@
 ---
 # yaml-language-server: $schema=https://raw.githubusercontent.com/fluxcd-community/flux2-schemas/refs/heads/main/ocirepository-source-v1.json
-# Immich-only app-template source, pinned by digest for the v3->v4 migration.
-# Tag for the pinned digest: 5.5.2
-apiVersion: source.toolkit.flux.io/v1
+apiVersion: source.toolkit.fluxcd.io/v1
 kind: OCIRepository
 metadata:
   name: app-template-immich
@@ -15,3 +13,5 @@ spec:
   ref:
     digest: sha256:81aab42275a1cbb1f627d1eda582c76a9f156437868876db83bef20b6d857c70
   url: oci://ghcr.io/bjw-s-labs/helm/app-template
+# Immich-only app-template source, pinned by digest for the v3->v4 migration.
+# Tag for the pinned digest: 5.5.2
