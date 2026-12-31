@@ -1,0 +1,28 @@
+---
+_min_copier_version: "9.19.3"
+_subdirectory: files
+_envops:
+  keep_trailing_newline: true
+  lstrip_blocks: true
+  trim_blocks: true
+
+app_name:
+  type: str
+  help: App name
+  validator: >-
+    {% if app_name | length > 53 or not (app_name | regex_search('^[a-z]([a-z0-9-]*[a-z0-9])?$')) %}
+    Use a DNS label starting with a letter, at most 53 characters.
+    {% endif %}
+
+namespace:
+  type: str
+  help: Namespace
+  validator: >-
+    {% if namespace | length > 63 or not (namespace | regex_search('^[a-z]([a-z0-9-]*[a-z0-9])?$')) %}
+    Use a DNS label starting with a letter, at most 63 characters.
+    {% endif %}
+
+component_dir:
+  type: str
+  when: false
+  default: "{{ 'app' if namespace == app_name else app_name }}"
