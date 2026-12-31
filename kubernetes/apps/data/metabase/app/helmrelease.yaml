@@ -52,6 +52,7 @@ spec:
                     name: metabase-secret
                     key: MB_ENCRYPTION_SECRET_KEY
               MB_SITE_URL: https://metabase.${SECRET_DOMAIN}
+              MB_LLM_ALLOWED_NETWORKS: allow-private
             probes:
               liveness: &probes
                 enabled: true
