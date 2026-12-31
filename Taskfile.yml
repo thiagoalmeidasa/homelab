@@ -79,11 +79,21 @@ tasks:
           templates/app "$namespace_root"
         export NEW_APP_RESOURCE="./$component/ks.yaml"
         touch "$namespace_root/kustomization.yaml"
-        yq -i '
-          .apiVersion = "kustomize.config.k8s.io/v1beta1" |
-          .kind = "Kustomization" |
-          .resources = (["./namespace.yaml"] + (.resources // []) + [strenv(NEW_APP_RESOURCE)] | unique)
-        ' "$namespace_root/kustomization.yaml"
+        # The template only generates namespace.yaml when the app shares the
+        # namespace name; only reference it in that case.
+        if [ "$NEW_APP_NAME" = "$NEW_APP_NAMESPACE" ]; then
+          yq -i '
+            .apiVersion = "kustomize.config.k8s.io/v1beta1" |
+            .kind = "Kustomization" |
+            .resources = (["./namespace.yaml"] + (.resources // []) + [strenv(NEW_APP_RESOURCE)] | unique)
+          ' "$namespace_root/kustomization.yaml"
+        else
+          yq -i '
+            .apiVersion = "kustomize.config.k8s.io/v1beta1" |
+            .kind = "Kustomization" |
+            .resources = ((.resources // []) + [strenv(NEW_APP_RESOURCE)] | unique)
+          ' "$namespace_root/kustomization.yaml"
+        fi
         echo "Generated and registered $NEW_APP_NAME. Complete the REPLACE_ME placeholders later."
 
   validate:
