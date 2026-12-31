@@ -10,4 +10,4 @@ area/kubernetes:
       - any-glob-to-any-file: "kubernetes/**/*"
 area/templates:
   - changed-files:
-      - any-glob-to-any-file: "tmpl/**/*"
+      - any-glob-to-any-file: ["tmpl/**/*", "templates/**/*"]
