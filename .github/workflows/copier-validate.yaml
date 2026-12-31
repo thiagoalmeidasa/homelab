@@ -10,6 +10,7 @@ on:
       - "Taskfile.yml"
       - "hacks/flate-build-local.sh"
       - "hacks/flate-dummy-secrets.yaml"
+      - "hacks/render-copier-template.py"
       - ".fluxschema.yml"
       - ".github/workflows/copier-validate.yaml"
 
@@ -26,8 +27,11 @@ jobs:
         with:
           python-version: "3.15"
 
-      - name: Install copier
-        run: pip install copier==9.19.3 pyyaml yamllint
+      - name: Install Python dependencies
+        run: |
+          pip install "pyyaml @ git+https://github.com/yaml/pyyaml@49e3d3a50246d84656b8670c10a5256119be9de8" # v6.0.5
+          pip install "yamllint @ git+https://github.com/adrienverge/yamllint@cba56bcde1fdd01c1deb3f945e69764c291a6530" # v1.38.0
+          pip install "copier @ git+https://github.com/copier-org/copier@b9d061b264728654f5e1ee192139a1bd56d504c9" # v9.19.3
 
       - name: Setup flate CLI
         uses: home-operations/flate/action@90cd40f400e6c81eda8aaac2be9766e9181790fc # v0.8.3
@@ -39,71 +43,7 @@ jobs:
         uses: fluxcd/flux-schema/actions/setup@e7bbf7df6b65276c0b208162ff4d6d6c2ca57eb5 # v0.18.1
 
       - name: Render template (both modes) and register
-        run: |
-          python3 - <<'PY'
-          import os
-          import subprocess
-          import sys
-
-          import yaml
-
-
-          class KustomizationDumper(yaml.SafeDumper):
-              def increase_indent(self, flow=False, indentless=False):
-                  return super().increase_indent(flow, False)
-
-
-          ROOT = os.getcwd()
-
-
-          def render(app_name, namespace):
-              component_dir = "app" if namespace == app_name else app_name
-              target = os.path.join(ROOT, "kubernetes", "apps", namespace)
-              subprocess.run(
-                  [
-                      "copier", "copy", "--force", "--skip-tasks",
-                      "--data", f"app_name={app_name}",
-                      "--data", f"namespace={namespace}",
-                      "templates/app", target,
-                  ],
-                  check=True,
-                  cwd=ROOT,
-              )
-              expected = [os.path.join(component_dir, "ks.yaml")]
-              if namespace == app_name:
-                  expected.append("namespace.yaml")
-                  assert os.path.exists(os.path.join(target, "namespace.yaml")), \
-                      f"{target}: namespace.yaml missing"
-              else:
-                  assert not os.path.exists(os.path.join(target, "namespace.yaml")), \
-                      f"{target}: namespace.yaml must not exist when namespace != app_name"
-              for rel in expected + [
-                  os.path.join(component_dir, "app", "helmrelease.yaml"),
-                  os.path.join(component_dir, "app", "kustomization.yaml"),
-                  os.path.join(component_dir, "app", "pvc.yaml"),
-              ]:
-                  assert os.path.exists(os.path.join(target, rel)), f"{target}: {rel} missing"
-
-              kustomization = os.path.join(target, "kustomization.yaml")
-              doc = {}
-              if os.path.exists(kustomization):
-                  with open(kustomization, encoding="utf-8") as fh:
-                      doc = yaml.safe_load(fh) or {}
-              doc["apiVersion"] = "kustomize.config.k8s.io/v1beta1"
-              doc["kind"] = "Kustomization"
-              resources = list(doc.get("resources") or [])
-              if namespace == app_name:
-                  resources = ["./namespace.yaml"] + resources
-              resources.append(f"./{component_dir}/ks.yaml")
-              doc["resources"] = list(dict.fromkeys(resources))
-              with open(kustomization, "w", encoding="utf-8") as fh:
-                  fh.write("---\n")
-                  yaml.dump(doc, fh, Dumper=KustomizationDumper, default_flow_style=False, sort_keys=False)
-
-          render("ci-sample", "ci-sample")
-          render("ci-other", "ci-apps")
-          print("Rendered and registered both modes", file=sys.stderr)
-          PY
+        run: python3 hacks/render-copier-template.py
 
       - name: Lint rendered manifests
         run: yamllint --config-file .yamllint.yaml kubernetes/apps/ci-sample kubernetes/apps/ci-apps
