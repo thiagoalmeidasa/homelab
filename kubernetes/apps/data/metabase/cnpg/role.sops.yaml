@@ -1,0 +1,24 @@
+apiVersion: v1
+kind: Secret
+metadata:
+    name: metabase-db
+    namespace: data
+type: Opaque
+stringData:
+    username: ENC[AES256_GCM,data:DpWxem8adSI=,iv:e0Uyaa+DL2+Jk2N0HZ1INt/mi9XNJXoPYrnsN1rnXIU=,tag:zuAHz5AhTXf3r4uRmb/euQ==,type:str]
+    password: ENC[AES256_GCM,data:e+kK60veMXAAiwHUESETsnt7Esd1caELYxjr5p4MtaY=,iv:wM2v9TC5yuCsg0xdU7ReLQabJ0s0wrwxxHgZHd66hOM=,tag:fNrYFYY73X1y0+UF1eeYjQ==,type:str]
+sops:
+    age:
+        - recipient: age1w02zzfg0y4ast9mgnd9w0yuym0wqx6q967kmrmq355w4cnw0xytq2x369r
+          enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBQd2FncUYyNmh4L1FhNGhl
+            RURJcU8yOUtNN3ZlYUoxNHBMTHhFM2NwMTFFCjBXTFZoRGw0ZzVZMjAwM1BWejJa
+            K09IM1o5a0xER3JqVVlvZC9yRjV5Z3cKLS0tIFR0UTBQeEZXSW5FNVl6RFNXamhw
+            NE02SlZ0NFNORENNSC83a3V5VEFpcHMK6bXXdZPlNE2SYmGy+qxW65ifJ4Fi39C3
+            ujmYg5fij7OuMp+Ta7bwBXoCeoGOowF2zgxVoNxGQiFocwO0whU/9Q==
+            -----END AGE ENCRYPTED FILE-----
+    lastmodified: "2026-12-31T13:20:52Z"
+    mac: ENC[AES256_GCM,data:kHH4cI6iMoan9cGCjeYvrpOUCtHUE6quZNYmPFyVNq/9nDzEfAbqdxg/deeqTgzWkkmu5/B2oVcETpNDBh7+PS1bwNxseOI3CDOrmj5ibaGYIeFutaA0zfVieFuk9mgvghN/k2HfzcEI9+s4FheN110aMuyeW45UUu9po3eHZd0=,iv:Kjo8yZX3n1t1lXKgzEU1olTyZ3poJo/XyL7Yq1Rq0xA=,tag:i23BKP0Z69Pl+MRcxh7RXg==,type:str]
+    encrypted_regex: ^(data|stringData)$
+    version: 3.10.2
