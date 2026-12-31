@@ -27,6 +27,13 @@ spec:
         login: true
         passwordSecret:
           name: forno-db
+      - name: forno_metabase_ro
+        login: true
+        inherit: true
+        inRoles:
+          - pg_read_all_data
+        passwordSecret:
+          name: forno-metabase-ro
   resources:
     requests:
       cpu: 100m

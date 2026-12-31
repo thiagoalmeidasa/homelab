@@ -6,6 +6,7 @@ resources:
   - ./cluster.yaml
   - ./database.yaml
   - ./role.sops.yaml
+  - ./role-metabase.sops.yaml
   - ./objectstore.yaml
   - ./secret.sops.yaml
   - ./scheduledbackup.yaml
