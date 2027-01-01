@@ -37,7 +37,7 @@ spec:
           app:
             image:
               repository: docker.io/metabase/metabase
-              tag: v0.66.4.3@sha256:93b6627fe5686f3063570c29b822970929e142fc3e452374707058fa42d595ca
+              tag: v0.66.4.4@sha256:97350943853afaf78042508a81efc292bb25e9bc86ce2c7c8c91557bbcd1cd95
             env:
               TZ: ${TIMEZONE}
               MB_DB_TYPE: postgres
