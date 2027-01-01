@@ -31,6 +31,7 @@ tasks:
         age
         ansible
         cloudflare/cloudflare/cloudflared
+        copier
         direnv
         fluxcd/tap/flux
         go-task/tap/go-task
@@ -56,6 +57,44 @@ tasks:
     desc: Configure repository from env settings
     cmds:
       - ./configure
+
+  app:new:
+    desc: Generate and register an app scaffold (NAME=my-app NAMESPACE=default)
+    dir: "{{.ROOT_DIR}}"
+    requires:
+      vars: [NAME, NAMESPACE]
+    env:
+      NEW_APP_NAME: "{{.NAME}}"
+      NEW_APP_NAMESPACE: "{{.NAMESPACE}}"
+    cmds:
+      - |
+        set -e
+        namespace_root="kubernetes/apps/$NEW_APP_NAMESPACE"
+        component="$NEW_APP_NAME"
+        if [ "$NEW_APP_NAME" = "$NEW_APP_NAMESPACE" ]; then
+          component=app
+        fi
+        copier copy --force --skip-tasks \
+          --data "app_name=$NEW_APP_NAME" --data "namespace=$NEW_APP_NAMESPACE" \
+          templates/app "$namespace_root"
+        export NEW_APP_RESOURCE="./$component/ks.yaml"
+        touch "$namespace_root/kustomization.yaml"
+        # The template only generates namespace.yaml when the app shares the
+        # namespace name; only reference it in that case.
+        if [ "$NEW_APP_NAME" = "$NEW_APP_NAMESPACE" ]; then
+          yq -i '
+            .apiVersion = "kustomize.config.k8s.io/v1beta1" |
+            .kind = "Kustomization" |
+            .resources = (["./namespace.yaml"] + (.resources // []) + [strenv(NEW_APP_RESOURCE)] | unique)
+          ' "$namespace_root/kustomization.yaml"
+        else
+          yq -i '
+            .apiVersion = "kustomize.config.k8s.io/v1beta1" |
+            .kind = "Kustomization" |
+            .resources = ((.resources // []) + [strenv(NEW_APP_RESOURCE)] | unique)
+          ' "$namespace_root/kustomization.yaml"
+        fi
+        echo "Generated and registered $NEW_APP_NAME. Complete the REPLACE_ME placeholders later."
 
   validate:
     desc: Validate Kubernetes manifests via flate + flux schema
