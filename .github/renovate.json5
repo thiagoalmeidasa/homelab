@@ -33,17 +33,20 @@
   flux: {
     managerFilePatterns: [
       '/kubernetes/.+\\.ya?ml$/',
+      '/templates/.+\\.ya?ml(\\.jinja)?$/',
     ],
   },
   'helm-values': {
     managerFilePatterns: [
       '/kubernetes/.+\\.ya?ml$/',
+      '/templates/.+\\.ya?ml(\\.jinja)?$/',
     ],
   },
   kubernetes: {
     managerFilePatterns: [
       '/ansible/.+\\.ya?ml.j2$/',
       '/kubernetes/.+\\.ya?ml$/',
+      '/templates/.+\\.ya?ml(\\.jinja)?$/',
     ],
   },
   packageRules: [
@@ -98,12 +101,26 @@
       managerFilePatterns: [
         '/ansible/.+\\.ya?ml$/',
         '/kubernetes/.+\\.ya?ml$/',
+        '/templates/.+\\.ya?ml(\\.jinja)?$/',
       ],
       matchStrings: [
         'datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)( versioning=(?<versioning>\\S+))?\n.*?"(?<currentValue>.*)"\n',
       ],
       datasourceTemplate: '{{#if datasource}}{{{datasource}}}{{else}}github-releases{{/if}}',
       versioningTemplate: '{{#if versioning}}{{{versioning}}}{{else}}semver{{/if}}',
+    },
+    {
+      customType: 'regex',
+      description: [
+        'Process image tags in Copier scaffold templates',
+      ],
+      managerFilePatterns: [
+        '/templates/.+\\.ya?ml(\\.jinja)?$/',
+      ],
+      matchStrings: [
+        'repository: "?(?<depName>[^"\\n]+?)"?\n\\s+tag: "?(?<currentValue>[^"\\n]+?)"?\n',
+      ],
+      datasourceTemplate: 'docker',
     },
   ],
 }

@@ -1,0 +1,54 @@
+---
+name: "Copier Validate"
+
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: ["main"]
+    paths:
+      - "templates/**"
+      - "Taskfile.yml"
+      - "hacks/flate-build-local.sh"
+      - "hacks/flate-dummy-secrets.yaml"
+      - "hacks/render-copier-template.py"
+      - ".fluxschema.yml"
+      - ".github/workflows/copier-validate.yaml"
+
+jobs:
+  copier-validate:
+    name: Copier Validate
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Setup Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.15"
+
+      - name: Install Python dependencies
+        run: |
+          pip install "pyyaml @ git+https://github.com/yaml/pyyaml@49e3d3a50246d84656b8670c10a5256119be9de8" # v6.0.5
+          pip install "yamllint @ git+https://github.com/adrienverge/yamllint@cba56bcde1fdd01c1deb3f945e69764c291a6530" # v1.38.0
+          pip install "copier @ git+https://github.com/copier-org/copier@b9d061b264728654f5e1ee192139a1bd56d504c9" # v9.19.3
+
+      - name: Setup flate CLI
+        uses: home-operations/flate/action@90cd40f400e6c81eda8aaac2be9766e9181790fc # v0.8.3
+        with:
+          cache: true
+          base: ""
+
+      - name: Setup Flux Schema CLI
+        uses: fluxcd/flux-schema/actions/setup@e7bbf7df6b65276c0b208162ff4d6d6c2ca57eb5 # v0.18.1
+
+      - name: Render template (both modes) and register
+        run: python3 hacks/render-copier-template.py
+
+      - name: Lint rendered manifests
+        run: yamllint --config-file .yamllint.yaml kubernetes/apps/ci-sample kubernetes/apps/ci-apps
+
+      - name: Validate rendered manifests
+        run: |
+          bash hacks/flate-build-local.sh > "$RUNNER_TEMP/rendered.yaml"
+          flux-schema validate - --config .fluxschema.yml < "$RUNNER_TEMP/rendered.yaml"

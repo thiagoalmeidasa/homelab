@@ -1,0 +1,24 @@
+apiVersion: v1
+kind: Secret
+metadata:
+    name: forno-metabase-ro
+    namespace: forno-wpp
+type: kubernetes.io/basic-auth
+stringData:
+    username: ENC[AES256_GCM,data:QQgerUBC5WKWyzH8F3TY5aQ=,iv:yVY27aG//6ICSaedOR0nQvrkNmzKLwDPwuqMUfj33XA=,tag:w3VRQmUk1dwI8y7NmE3IIQ==,type:str]
+    password: ENC[AES256_GCM,data:kSXCm+20dXYio1U3somFGhlB2LTSB20WnuItem9FwfFCebBnr19FIEw66A==,iv:0smkXkGuVE+lnuWeu4xahMVraKFDubWRY1GBv9EdDa4=,tag:V1g3MMhYGJ+VTe4m11Jfuw==,type:str]
+sops:
+    age:
+        - recipient: age1w02zzfg0y4ast9mgnd9w0yuym0wqx6q967kmrmq355w4cnw0xytq2x369r
+          enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSAyakdLYlBuZnRMTFIyb1FU
+            aXZialZnZFp1MzdjdVBaYnc3anl1a3l2ZVM4CnlmNjlndHkvdnBXZGlaK2hpeXla
+            N01mNlptVU5xaEkxUFNxMGMxZWRwR00KLS0tIE5QbXZ1ZkhJbDBnR1h0UkZpdVhy
+            clIwMDdyMmtSOEtzRHo5dSt1UjRSSE0Kv8ecTPyZ6VaM1cMNsPc5PvYVyccxdkxL
+            AFS2MtuksHVIVy18Pm3H6mxUWKmQXd3uUDtzaLhW4Yi5bdkKWiBRnw==
+            -----END AGE ENCRYPTED FILE-----
+    lastmodified: "2026-12-31T14:23:12Z"
+    mac: ENC[AES256_GCM,data:pGpYgD4Gjp6Qhc5NQT5JtOcaRk+lOtN9FL58W75WmdUi2p0QpsLMMC++HvcD1YHsfEuBrQEcE+3CAgeQ++FXzNxkcXxcwVDKYFuhw+LTjZadWg2N20y/KvI0KIl6nmhhjS+zXHiZ6z71Ex0Z9sCfKXZXKmxuhSSL0A4t1TGk4jE=,iv:vW+3Fn9EaN7gkRAP99Lx1KA84CqRKX8kyt5MGT+SrIo=,tag:rg5LHhlYyxjuN8lr/AiyhQ==,type:str]
+    encrypted_regex: ^(data|stringData)$
+    version: 3.10.2
